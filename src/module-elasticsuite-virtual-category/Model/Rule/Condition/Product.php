@@ -19,7 +19,9 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Product\SpecialAttributesProvider;
 use Smile\ElasticsuiteCore\Search\Request\QueryInterface;
 use Smile\ElasticsuiteVirtualCategory\Helper\Config as VirtualCategoryConfig;
+use Smile\ElasticsuiteVirtualCategory\Model\Rule as VirtualCategoryRule;
 use Smile\ElasticsuiteVirtualCategory\Model\Rule\DependencyCollector;
+use Smile\ElasticsuiteVirtualCategory\Model\RuleFactory;
 
 /**
  * Product search rule condition.
@@ -47,6 +49,16 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
     private $dependencyCollector;
 
     /**
+     * @var RuleFactory
+     */
+    private $ruleFactory;
+
+    /**
+     * @var VirtualCategoryRule|null
+     */
+    private $categoryQueryRule = null;
+
+    /**
      * Constructor.
      * @SuppressWarnings(PHPMD.ExcessiveParameterList)
      *
@@ -71,6 +83,8 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
      *                                                                                                             configuration.
      * @param DependencyCollector|null                                                  $dependencyCollector       Virtual rules dependency
      *                                                                                                             collector.
+     * @param RuleFactory|null                                                          $ruleFactory               Virtual category rule
+     *                                                                                                             factory.
      */
     public function __construct(
         \Magento\Rule\Model\Condition\Context $context,
@@ -88,7 +102,8 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
         \Smile\ElasticsuiteCore\Search\Request\Query\QueryFactory $queryFactory,
         array $data = [],
         ?VirtualCategoryConfig $virtualCategoryConfig = null,
-        ?DependencyCollector $dependencyCollector = null
+        ?DependencyCollector $dependencyCollector = null,
+        ?RuleFactory $ruleFactory = null
     ) {
         parent::__construct(
             $context,
@@ -112,6 +127,7 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
         $this->dependencyCollector = $dependencyCollector ?: ObjectManager::getInstance()->get(
             DependencyCollector::class
         );
+        $this->ruleFactory = $ruleFactory ?: ObjectManager::getInstance()->get(RuleFactory::class);
     }
 
     /**
@@ -174,7 +190,7 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
         $categoryIds   = array_diff($valueArray, $beingBuiltIds);
 
         foreach ($categoryIds as $categoryId) {
-            $subQuery = $this->getRule()->getEmbeddedCategorySearchQuery($categoryId, $excludedCategories);
+            $subQuery = $this->getCategoryQueryRule()->getEmbeddedCategorySearchQuery($categoryId, $excludedCategories);
             if ($subQuery !== null) {
                 $subQueries[] = $subQuery;
             }
@@ -185,7 +201,7 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
             // instead. Leaving them out would widen the rule (eg. "category X and discounted" becoming "discounted").
             // The query then depends on the build in progress.
             $this->dependencyCollector->addTruncation($beingBuiltIds);
-            $subQueries[] = $this->getRule()->getCategoriesPhysicalQuery($beingBuiltIds);
+            $subQueries[] = $this->getCategoryQueryRule()->getCategoriesPhysicalQuery($beingBuiltIds);
         }
 
         $query = null;
@@ -201,6 +217,28 @@ class Product extends \Smile\ElasticsuiteCatalogRule\Model\Rule\Condition\Produc
         }
 
         return $query;
+    }
+
+    /**
+     * Rule instance used to build category sub-queries.
+     *
+     * In the catalog widget / PageBuilder context, the rule attached to the condition is
+     * \Magento\CatalogWidget\Model\Rule, which does not implement getEmbeddedCategorySearchQuery
+     * nor getCategoriesPhysicalQuery: the magic getter silently returns null for every category
+     * and the category condition is dropped from the search query. Fall back to a lazily created
+     * virtual category rule in that case.
+     *
+     * @return VirtualCategoryRule
+     */
+    private function getCategoryQueryRule(): VirtualCategoryRule
+    {
+        $rule = $this->getRule();
+
+        if (!$rule instanceof VirtualCategoryRule) {
+            $rule = $this->categoryQueryRule = $this->categoryQueryRule ?? $this->ruleFactory->create();
+        }
+
+        return $rule;
     }
 
     /**
