@@ -167,6 +167,8 @@ define([
          */
         slugify: function(text) {
           return text.toString().toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]+/g, '').normalize('NFC') // Remove accents (é → e, ά → α, İ → i)
+            .replace(/\u03c2/g, '\u03c3')                                    // Greek final sigma ς → σ
             .replace(/\s+/g, '-')                                              // Replace spaces with -
             .replace(/[^\p{L}\p{M}\p{N}_'\-]+/gu, '')                          // Remove all non-word chars
             .replace(/\-\-+/g, '-')                                            // Replace multiple - with single -
