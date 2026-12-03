@@ -15,6 +15,9 @@ on:
           - '2.11.[0-9]+.[0-9]+-patches'
         types: [labeled,ready_for_review]
 
+permissions:
+    contents: read
+
 env:
 # List of http port for each search server flavour/version. Must be consistent with jobs.build.services definitions.
 #  elasticsearch6: 7200
@@ -202,14 +205,14 @@ jobs:
                 curl -H "Content-Type: application/json" -XPUT http://localhost:${{ env[env.SEARCH_ENGINE] }}/_cluster/settings -d'{"persistent": {"cluster.routing.allocation.disk.threshold_enabled": false}}'
 
             - name: "[Init] Checkout"
-              uses: actions/checkout@v3
+              uses: actions/checkout@v3.7.0
               with:
                 ref: ${{ github.event.pull_request.head.sha }}
                 persist-credentials: false
                 allow-unsafe-pr-checkout: true
 
             - name: "[Init] Setup PHP"
-              uses: shivammathur/setup-php@v2
+              uses: shivammathur/setup-php@2.40.0
               with:
                   php-version: ${{ matrix.php-versions }}
                   extensions: hash, iconv, mbstring, intl, bcmath, ctype, gd, pdo, mysql, curl, zip, dom, sockets, soap, openssl, simplexml, xsl
@@ -267,7 +270,7 @@ jobs:
 
             - name: "[Init] Cache Composer cache"
               id: composer-cache
-              uses: actions/cache@v3
+              uses: actions/cache@v3.5.0
               with:
                   path: ${{ steps.composer-cache-directory.outputs.directory }}
                   key: composer-${{ matrix.php-versions }}-${{ matrix.magento-editions }}-${{ matrix.magento-versions }}
@@ -276,7 +279,7 @@ jobs:
 
             - name: "[Init] Cache Magento install"
               id: magento-cache
-              uses: actions/cache@v3
+              uses: actions/cache@v3.5.0
               with:
                   path: ${{ env.magento-directory }}
                   key: magento-${{ matrix.php-versions }}-${{ matrix.magento-editions }}-${{ matrix.magento-versions }}
