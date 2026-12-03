@@ -17,6 +17,9 @@ on:
           - master
         types: [labeled,ready_for_review]
 
+permissions:
+    contents: read
+
 env:
 # List of http port for each search server flavour/version. Must be consistent with jobs.build.services definitions.
 #  elasticsearch6: 7200

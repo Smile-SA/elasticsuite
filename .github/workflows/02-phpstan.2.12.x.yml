@@ -30,6 +30,9 @@ on:
       - master
     types: [labeled,ready_for_review]
 
+permissions:
+  contents: read
+
 env:
   PHPSTAN_LEVEL: ${{ inputs.phpstan_level || '0' }}
   SMILELAB_PHPSTAN_VERSION: ${{ inputs.smilelab_phpstan_version || '1.0.3' }}

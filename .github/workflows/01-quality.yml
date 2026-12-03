@@ -29,6 +29,9 @@ on:
           - master
         types: [labeled]
 
+permissions:
+    contents: read
+
 jobs:
     qualit:
         if: ((github.event_name != 'pull_request_target') || contains(github.event.pull_request.labels.*.name, 'safe to test'))
