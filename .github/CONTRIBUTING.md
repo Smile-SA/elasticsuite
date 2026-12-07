@@ -27,6 +27,10 @@ If you are a new GitHub user, we recommend that you create your own [free github
 3. Fork the ElasticSuite repository and when you are done with your work, submit us a Pull Request.
 4. Once your contribution is received the ElasticSuite development team will review the contribution and collaborate with you as needed.
 
+## Workflow dependency lockfile
+
+`.github/workflows/actions.lock` is GitHub's workflow dependency lockfile: it records the commit every action used by our GitHub Actions workflows resolves to. When you add or change a `uses:` line in a workflow, regenerate it with the `gh actions-lock` extension of the GitHub CLI (`gh extension install github/gh-actions-lock` once, then `gh actions-lock` at the repository root) and commit the updated file together with your change. See [Locking workflow dependencies](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies).
+
 ## Code of Conduct
 
 Please note that this project is released with a Contributor Code of Conduct. We expect you to agree to its terms when participating in this project.
