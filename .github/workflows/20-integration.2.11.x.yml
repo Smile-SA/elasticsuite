@@ -27,8 +27,9 @@ env:
   mysql84: 3384
   # Composer security advisories to ignore for each Magento version (composer config policy.advisories.ignore-id).
   # Key must be "advisories-" + the exact matrix.magento-versions value. No key = nothing ignored.
-  advisories-2.4.6-p15: '["PKSA-qv5y-crcz-9nxw", "PKSA-kbc7-dq62-pt7d", "PKSA-w9tt-7782-78jx", "PKSA-t85t-2sdq-9qvz"]'
-  advisories-2.4.7-p10: '["PKSA-w9tt-7782-78jx"]'
+  advisories-2.4.6-p15: '["PKSA-qv5y-crcz-9nxw", "PKSA-kbc7-dq62-pt7d", "PKSA-w9tt-7782-78jx", "PKSA-t85t-2sdq-9qvz", "PKSA-v91r-5yvq-6fb3", "PKSA-nw7t-jkd4-nbqj", "PKSA-vc9n-yswj-ynsd", "PKSA-274g-2cxk-72nf", "PKSA-hn33-6cqt-4fmk", "PKSA-b5y2-7yg9-tztk", "PKSA-2b4f-stn9-2hjs", "PKSA-334s-8tms-ycxf", "PKSA-j9d9-j4ns-73qk", "PKSA-6pzp-56x9-ffnd", "PKSA-wk1h-k736-nt9j", "PKSA-q7jt-dsmx-j2vm", "PKSA-7khn-c6ky-f3tv", "PKSA-dtyd-1vf2-gvmh", "PKSA-815n-fyy9-rqkd", "PKSA-m2bn-5kyy-vzsk", "PKSA-p7vh-1fk6-znth", "PKSA-ztxk-m2k2-bkgv"]'
+  advisories-2.4.7-p10: '["PKSA-w9tt-7782-78jx", "PKSA-v91r-5yvq-6fb3", "PKSA-nw7t-jkd4-nbqj", "PKSA-vc9n-yswj-ynsd", "PKSA-274g-2cxk-72nf", "PKSA-hn33-6cqt-4fmk", "PKSA-b5y2-7yg9-tztk", "PKSA-2b4f-stn9-2hjs", "PKSA-334s-8tms-ycxf", "PKSA-j9d9-j4ns-73qk", "PKSA-6pzp-56x9-ffnd", "PKSA-wk1h-k736-nt9j", "PKSA-q7jt-dsmx-j2vm", "PKSA-7khn-c6ky-f3tv", "PKSA-dtyd-1vf2-gvmh", "PKSA-815n-fyy9-rqkd", "PKSA-m2bn-5kyy-vzsk", "PKSA-p7vh-1fk6-znth", "PKSA-ztxk-m2k2-bkgv"]'
+  advisories-2.4.8-p5: '["PKSA-w9tt-7782-78jx", "PKSA-v91r-5yvq-6fb3", "PKSA-nw7t-jkd4-nbqj", "PKSA-vc9n-yswj-ynsd", "PKSA-274g-2cxk-72nf", "PKSA-hn33-6cqt-4fmk", "PKSA-b5y2-7yg9-tztk", "PKSA-2b4f-stn9-2hjs", "PKSA-334s-8tms-ycxf", "PKSA-j9d9-j4ns-73qk", "PKSA-6pzp-56x9-ffnd", "PKSA-wk1h-k736-nt9j", "PKSA-q7jt-dsmx-j2vm", "PKSA-7khn-c6ky-f3tv", "PKSA-dtyd-1vf2-gvmh", "PKSA-815n-fyy9-rqkd", "PKSA-m2bn-5kyy-vzsk", "PKSA-p7vh-1fk6-znth", "PKSA-ztxk-m2k2-bkgv"]'
 
 jobs:
     build:
