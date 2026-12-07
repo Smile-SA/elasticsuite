@@ -337,7 +337,9 @@ class Optimizer extends \Magento\Framework\Model\AbstractModel implements Optimi
     }
 
     /**
-     * Parse date related fields
+     * Parse date related fields.
+     * Only dates that were set or modified since the optimizer was loaded are parsed: the date filter expects
+     * the admin locale input format, so re-parsing an untouched date (stored as Y-m-d) would corrupt it.
      *
      * @throws \Exception
      *
@@ -354,7 +356,10 @@ class Optimizer extends \Magento\Framework\Model\AbstractModel implements Optimi
         }
 
         foreach ([self::FROM_DATE, self::TO_DATE] as $dateField) {
-            if ($this->hasData($dateField) && is_string($this->getData($dateField))) {
+            if ($this->hasData($dateField)
+                && is_string($this->getData($dateField))
+                && $this->dataHasChangedFor($dateField)
+            ) {
                 $this->setData($dateField, $this->dateFilter->filter($this->getData($dateField)));
             }
         }
