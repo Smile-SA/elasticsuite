@@ -28,6 +28,7 @@
                 <event controller_action="smile_elasticsuite_catalog_optimizer_optimizer_delete" action_alias="delete" />
                 <event controller_action="smile_elasticsuite_catalog_optimizer_optimizer_duplicate" action_alias="duplicate" />
                 <event controller_action="smile_elasticsuite_catalog_optimizer_optimizer_save" action_alias="save" />
+                <event controller_action="smile_elasticsuite_catalog_optimizer_optimizer_massStatus" action_alias="massUpdate" />
             </events>
         </group>
     </groups>

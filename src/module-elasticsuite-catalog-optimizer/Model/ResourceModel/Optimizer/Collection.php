@@ -150,5 +150,8 @@ class Collection extends \Magento\Framework\Model\ResourceModel\Db\Collection\Ab
             'Smile\ElasticsuiteCatalogOptimizer\Model\Optimizer',
             'Smile\ElasticsuiteCatalogOptimizer\Model\ResourceModel\Optimizer'
         );
+
+        // Avoid ambiguous "optimizer_id" filters (grid ID filter, mass action selection) when joining relation tables.
+        $this->addFilterToMap(OptimizerInterface::OPTIMIZER_ID, 'main_table.' . OptimizerInterface::OPTIMIZER_ID);
     }
 }
