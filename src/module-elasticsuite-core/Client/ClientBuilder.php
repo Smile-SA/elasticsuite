@@ -168,11 +168,17 @@ class ClientBuilder
 
         foreach ($options['servers'] as $host) {
             if (!empty($host)) {
-                [$hostname, $port] = array_pad(explode(':', trim($host), 2), 2, 9200);
+                $host = trim($host);
+                $scheme = isset($options['enable_https_mode']) ? 'https' : $options['scheme'] ?? 'http';
+                if (preg_match('#^(https?)://#i', $host, $matches)) {
+                    $scheme = strtolower($matches[1]);
+                    $host = substr($host, strlen($matches[0]));
+                }
+                [$hostname, $port] = array_pad(explode(':', $host, 2), 2, 9200);
                 $currentHostConfig = [
                     'host'   => $hostname,
                     'port'   => $port,
-                    'scheme' => isset($options['enable_https_mode']) ? 'https' : $options['scheme'] ?? 'http',
+                    'scheme' => $scheme,
                 ];
 
                 if ($options['enable_http_auth']) {
