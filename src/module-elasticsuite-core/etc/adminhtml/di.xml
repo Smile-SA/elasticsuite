@@ -36,4 +36,18 @@
         </arguments>
     </type>
 
+    <!--
+        Add CSS classes to admin menu items, which menu.xml cannot do.
+        Modules declare them in the "menuItemCssClasses" argument (menu item id => CSS class(es)).
+    -->
+    <type name="Magento\Backend\Block\AnchorRenderer">
+        <plugin name="smile_elasticsuite_menu_item_css_classes" type="Smile\ElasticsuiteCore\Plugin\Backend\Block\AnchorRendererPlugin"/>
+    </type>
+
+    <type name="Smile\ElasticsuiteCore\Plugin\Backend\Block\AnchorRendererPlugin">
+        <arguments>
+            <argument name="menuItemCssClasses" xsi:type="array"/>
+        </arguments>
+    </type>
+
 </config>

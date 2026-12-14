@@ -18,6 +18,7 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <head>
         <css src="Smile_ElasticsuiteCore::css/es-logo.css" />
+        <css src="Smile_ElasticsuiteCore::css/es-premium.css" />
     </head>
     <body>
         <referenceContainer name="footer">
