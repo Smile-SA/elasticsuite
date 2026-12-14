@@ -1,0 +1,23 @@
+/**
+ * Elasticsuite Premium marker: gem icon displayed after the label of the admin entries carrying the
+ * "es-premium__gem" CSS class.
+ *
+ * The icon is a mask filled with the current text colour: it follows the colour of its context (menu at rest,
+ * hover or active, configuration tabs, group titles, field labels) and scales with the font size, like a glyph.
+ */
+
+/* Marker definition */
+.admin__menu .es-premium__gem > span:first-child:after,                                     /* Menu group title or entry */
+.admin__page-nav-item.es-premium__gem > a > span:after,                                     /* Configuration section */
+.section-config.es-premium__gem > .admin__collapsible-block > a:after,                      /* Configuration group */
+tr:has(> td.value .es-premium__gem) > td.label > label > span:after {                       /* Configuration field */
+    content: "";
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: .4em;
+    vertical-align: -.12em;
+    background-color: currentColor;
+    -webkit-mask: url('../images/es-premium-gem.svg') no-repeat center / contain;
+    mask: url('../images/es-premium-gem.svg') no-repeat center / contain;
+}
