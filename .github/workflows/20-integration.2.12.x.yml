@@ -27,6 +27,9 @@ env:
 # List of DB port for each server version. Must be consistent with jobs.build.services definitions.
   mysql80: 3380
   mysql84: 3384
+  # Composer security advisories to ignore for each Magento version (composer config policy.advisories.ignore-id).
+  # Key must be "advisories-" + the exact matrix.magento-versions value. No key = nothing ignored.
+  advisories-2.4.9: '["PKSA-f9j7-4qg7-xnh7", "PKSA-b567-hr8h-6y87"]'
 
 jobs:
     build:
@@ -248,6 +251,7 @@ jobs:
                   MAGENTO_EDITION: ${{ matrix.magento-editions }}
                   MAGENTO_ROOT: ${{ env.magento-directory }}
                   EXPERIMENTAL: ${{ matrix.experimental }}
+                  ADVISORIES: ${{ env[format('advisories-{0}', matrix.magento-versions)] }}
               run: |
                 STABILITY="--stability=stable"
                 if [ $EXPERIMENTAL = true ]; then
@@ -256,7 +260,15 @@ jobs:
                 sudo rm -rf $MAGENTO_ROOT
                 sudo mkdir -p $MAGENTO_ROOT
                 sudo chown -R $USER:www-data $MAGENTO_ROOT
-                composer create-project --repository-url=https://repo.magento.com magento/project-$MAGENTO_EDITION-edition=$MAGENTO_VERSION $STABILITY $MAGENTO_ROOT --quiet
+                composer create-project --no-install --repository-url=https://repo.magento.com magento/project-$MAGENTO_EDITION-edition=$MAGENTO_VERSION $STABILITY $MAGENTO_ROOT --quiet
+                cd $MAGENTO_ROOT
+                composer config allow-plugins.magento/* true
+                composer config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+                composer config allow-plugins.laminas/laminas-dependency-plugin true
+                if [ "$ADVISORIES" != "" ]; then
+                  composer config --json policy.advisories.ignore-id "$ADVISORIES"
+                fi
+                composer install
 
             - name: "[Init] Add current build of Elasticsuite"
               env:
