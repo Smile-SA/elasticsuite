@@ -149,26 +149,34 @@ class IndexOperation implements IndexOperationInterface
     public function createIndex($indexIdentifier, $store)
     {
         $index         = $this->initIndex($indexIdentifier, $store, false);
-        // @codingStandardsIgnoreStart
-        $indexSettings = [
-            'settings' => $this->indexSettings->getCreateIndexSettings($indexIdentifier) + $this->indexSettings->getDynamicIndexSettings($store),
-        ];
-        // @codingStandardsIgnoreEnd
-        $indexSettings['settings']['analysis'] = $this->indexSettings->getAnalysisSettings($store);
 
-        // Add (and create, if needed) default pipeline.
-        $pipeline = $this->pipelineManager->createByIndexIdentifier($indexIdentifier);
-        if ($pipeline !== null) {
-            $indexSettings['settings']['default_pipeline'] = $pipeline->getName();
+        try {
+            // @codingStandardsIgnoreStart
+            $indexSettings = [
+                'settings' => $this->indexSettings->getCreateIndexSettings($indexIdentifier) + $this->indexSettings->getDynamicIndexSettings($store),
+            ];
+            // @codingStandardsIgnoreEnd
+            $indexSettings['settings']['analysis'] = $this->indexSettings->getAnalysisSettings($store);
+
+            // Add (and create, if needed) default pipeline.
+            $pipeline = $this->pipelineManager->createByIndexIdentifier($indexIdentifier);
+            if ($pipeline !== null) {
+                $indexSettings['settings']['default_pipeline'] = $pipeline->getName();
+            }
+
+            if ($index->useKnn()) {
+                $indexSettings['settings']['index.knn'] = true;
+            }
+
+            $this->client->createIndex($index->getName(), $indexSettings);
+
+            $this->client->putMapping($index->getName(), $index->getMapping()->asArray());
+        } catch (\Exception $exception) {
+            // Keep a later getIndexByName() in this process from returning, then installing, an index whose creation failed.
+            unset($this->indicesByIdentifier[$this->indexSettings->getIndexAliasFromIdentifier($indexIdentifier, $store)]);
+
+            throw $exception;
         }
-
-        if ($index->useKnn()) {
-            $indexSettings['settings']['index.knn'] = true;
-        }
-
-        $this->client->createIndex($index->getName(), $indexSettings);
-
-        $this->client->putMapping($index->getName(), $index->getMapping()->asArray());
 
         $this->bulkErrorManager->cleanBulkErrors($store, $indexIdentifier);
 

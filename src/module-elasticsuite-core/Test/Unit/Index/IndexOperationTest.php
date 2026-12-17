@@ -116,6 +116,27 @@ class IndexOperationTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test a failed index creation does not leave the new index in place of the live one.
+     *
+     * @return void
+     */
+    public function testFailedIndexCreationKeepsTheLiveIndex()
+    {
+        $this->clientMock->method('createIndex')->willThrowException(new \RuntimeException('create-index blocked'));
+
+        try {
+            $this->indexOperation->createIndex('index_identifier', 'store_code');
+            $this->fail('The client exception should be rethrown.');
+        } catch (\RuntimeException $exception) {
+            $this->assertEquals('create-index blocked', $exception->getMessage());
+        }
+
+        $index = $this->indexOperation->getIndexByName('index_identifier', 'store_code');
+        $this->assertEquals('index_identifier_store_code', $index->getName());
+        $this->assertFalse($index->needInstall());
+    }
+
+    /**
      * Bulk creation test.
      *
      * @return void
@@ -227,6 +248,12 @@ class IndexOperationTest extends \PHPUnit\Framework\TestCase
                 $instance = $reflect->newInstanceArgs($args);
             }
 
+            if (ltrim($className, '\\') === \Smile\ElasticsuiteCore\Api\Index\IndexInterface::class) {
+                $instance = $this->getMockBuilder(\Smile\ElasticsuiteCore\Api\Index\IndexInterface::class)->getMock();
+                $instance->method('getName')->willReturn($args['name']);
+                $instance->method('needInstall')->willReturn($args['needInstall']);
+            }
+
             if ($instance === null) {
                 $mockBuilder = $this->getMockBuilder($className);
                 $mockBuilder->disableOriginalConstructor();
@@ -273,6 +300,13 @@ class IndexOperationTest extends \PHPUnit\Framework\TestCase
         $indexSettingsMock->method('getIndexAliasFromIdentifier')->willReturnCallback($getIndexIdentiferMethodStub);
         $indexSettingsMock->method('getIndicesConfig')->willReturn(['index_identifier' => []]);
         $indexSettingsMock->method('getBatchIndexingSize')->willReturn(100);
+        $indexSettingsMock->method('createIndexNameFromIdentifier')->willReturnCallback(
+            function ($indexIdentifier, $store) {
+                return "{$indexIdentifier}_{$store}_20261214_070103";
+            }
+        );
+        $indexSettingsMock->method('getCreateIndexSettings')->willReturn([]);
+        $indexSettingsMock->method('getDynamicIndexSettings')->willReturn([]);
 
         return $indexSettingsMock;
     }
