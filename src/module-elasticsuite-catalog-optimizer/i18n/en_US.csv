@@ -3,7 +3,6 @@ Delete,Delete
 "Are you sure you want to do this?","Are you sure you want to do this?"
 Save,Save
 "Save and Continue Edit","Save and Continue Edit"
-"Rule conditions","Rule conditions"
 Optimizer,Optimizer
 "New Optimizer","New Optimizer"
 "This optimizer no longer exists.","This optimizer no longer exists."
@@ -55,18 +54,11 @@ Cancel,Cancel
 "All Categories","All categories"
 "Selected categories","Selected categories"
 "All except selected categories","All except selected categories"
-"Apply to categories","Apply to categories"
 "Categories","Categories"
 Configuration,Configuration
 "Boost value (%)","Boost value (%)"
 "From -99 to 10000","From -99 to 10000"
 Attribute,Attribute
-"Only numeric attributes are available here.","Only numeric attributes are available here."
-Logarithmic,Logarithmic
-"Square Root","Square Root"
-Linear,Linear
-"Scale function","Scale function"
-"Boost value (multiply)","Boost value (multiply)"
 "Attribute value pre-multiplier","Attribute value pre-multiplier"
 "Value the field will be multiplied by before applying the scale function","Value the field will be multiplied by before applying the scale function"
 "Value the field will be multiplied by before potentially limiting the boost impact","Value the field will be multiplied by before potentially limiting the boost impact"
@@ -103,3 +95,14 @@ Enable,Enable
 Disable,Disable
 "Please select a valid status.","Please select a valid status."
 "A total of %1 record(s) have been updated.","A total of %1 record(s) have been updated."
+"Boost Mode","Boost Mode"
+"Boost Mode Configuration","Boost Mode Configuration"
+Multiply,Multiply
+"Only numeric attributes (with a non-nested index field) are available here.","Only numeric attributes (with a non-nested index field) are available here."
+"Score Mode","Score Mode"
+"Score Mode Configuration","Score Mode Configuration"
+Sum,Sum
+"ElasticSuite Optimizers","ElasticSuite Optimizers"
+"Manage Search Optimizers","Manage Search Optimizers"
+"Select the boost_mode to use for function score queries.</br></br>The parameter <code class=""literal"">boost_mode</code> specifies how the boosted scores of each product will be added to their base score. Learn more about <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">Function score query</a> configuration.","Select the boost_mode to use for function score queries.</br></br>The parameter <code class=""literal"">boost_mode</code> specifies how the boosted scores of each product will be added to their base score. Learn more about <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">Function score query</a> configuration."
+"Select the score_mode to use for function score queries.</br></br>The parameter <code class=""literal"">score_mode</code> specifies how the computed scores are combined. Learn more about <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">Function score query</a> configuration.","Select the score_mode to use for function score queries.</br></br>The parameter <code class=""literal"">score_mode</code> specifies how the computed scores are combined. Learn more about <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">Function score query</a> configuration."

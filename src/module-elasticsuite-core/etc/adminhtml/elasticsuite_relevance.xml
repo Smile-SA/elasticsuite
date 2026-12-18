@@ -87,7 +87,7 @@
                     <label>Use Min Score</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="min_score_value" translate="label" type="text" sortOrder="20" showInDefault="1" showInContainer="1" showInStore="1">
+                <field id="min_score_value" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInContainer="1" showInStore="1">
                     <label>Min Score Value</label>
                     <depends>
                         <field id="enable_use_min_score">1</field>
@@ -144,7 +144,7 @@
                     <label>Enable Fuzziness</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="use_default_minimum_should_match" translate="label" type="select" sortOrder="11" showInDefault="1" showInContainer="1" showInStore="1">
+                <field id="use_default_minimum_should_match" translate="label comment" type="select" sortOrder="11" showInDefault="1" showInContainer="1" showInStore="1">
                     <label>Use default Minimum Should Match</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                     <comment><![CDATA[When set to 'yes', the fuzzy queries will use the default value for the Minimum Should Match, defined in Relevance Configuration > Fulltext Base Settings > Minimum Should Match.]]></comment>

@@ -3,7 +3,6 @@ Delete,Supprimer
 "Are you sure you want to do this?","Êtes-vous sur de vouloir faire cela ?"
 "Save","Sauvegarder"
 "Save and Continue Edit","Sauvegarder et continuer l'édition"
-"Rule conditions","Conditions"
 Optimizer,Optimiseur
 "New Optimizer","Nouvel Optimiseur"
 "This optimizer no longer exists.","Cet optimiseur n'existe pas"
@@ -55,18 +54,11 @@ Cancel,Annuler
 "All Categories","Toutes les catégories"
 "Selected categories","Catégories sélectionnées"
 "All except selected categories","Toutes les catégories sauf celles sélectionnées"
-"Apply to categories","Appliquer aux catégories"
 "Categories","Catégories"
 Configuration,Configuration
 "Boost value (%)","Valeur du boost (%)"
 "From -99 to 10000","Entre -99 et 10000"
 Attribute,Attribut
-"Only numeric attributes are available here.","Seuls les attributs basés sur des valeurs numériques sont disponibles ici."
-Logarithmic,Logarithmique
-"Square Root","Racine carrée"
-Linear,Linéaire
-"Scale function","Fonction"
-"Boost value (multiply)","Valeur de boost (multiplicateur)"
 "Attribute value pre-multiplier","Pré-multiplicateur de la valeur d'attribut"
 "Value the field will be multiplied by before applying the scale function","Multiplicateur appliqué à la valeur de l'attribut avant d'appliquer la fonction"
 "Value the field will be multiplied by before potentially limiting the boost impact","Multiplicateur appliqué à la valeur de l'attribut avant de potentiellement réduire l'impact du boost"
@@ -105,3 +97,14 @@ Enable,Activer
 Disable,Désactiver
 "Please select a valid status.","Veuillez sélectionner un statut valide."
 "A total of %1 record(s) have been updated.","Un total de %1 enregistrement(s) a été mis à jour."
+"Boost Mode","Mode de boost"
+"Boost Mode Configuration","Configuration du mode de boost"
+Multiply,Multiplication
+"Only numeric attributes (with a non-nested index field) are available here.","Seuls les attributs numériques (avec un champ d'index non imbriqué) sont disponibles ici."
+"Score Mode","Mode de score"
+"Score Mode Configuration","Configuration du mode de score"
+Sum,Somme
+"ElasticSuite Optimizers","Optimiseurs ElasticSuite"
+"Manage Search Optimizers","Gérer les optimiseurs de recherche"
+"Select the boost_mode to use for function score queries.</br></br>The parameter <code class=""literal"">boost_mode</code> specifies how the boosted scores of each product will be added to their base score. Learn more about <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">Function score query</a> configuration.","Sélectionnez le boost_mode à utiliser pour les requêtes function score.</br></br>Le paramètre <code class=""literal"">boost_mode</code> définit comment les scores boostés de chaque produit sont ajoutés à leur score de base. En savoir plus sur la configuration des <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">requêtes Function score</a>."
+"Select the score_mode to use for function score queries.</br></br>The parameter <code class=""literal"">score_mode</code> specifies how the computed scores are combined. Learn more about <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">Function score query</a> configuration.","Sélectionnez le score_mode à utiliser pour les requêtes function score.</br></br>Le paramètre <code class=""literal"">score_mode</code> définit comment les scores calculés sont combinés. En savoir plus sur la configuration des <a target=""_blank"" href=""https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-function-score-query.html"">requêtes Function score</a>."

@@ -44,7 +44,6 @@
 "Click <a href=""%1""><strong>here</strong></a> to go to the <strong>Elasticsuite Config</strong> page and change your <strong>Number of Replicas per Index</strong> parameter according to our <a href=""%2"" target=""_blank""><strong>Wiki page</strong></a>.","Click <a href=""%1""><strong>here</strong></a> to go to the <strong>Elasticsuite Config</strong> page and change your <strong>Number of Replicas per Index</strong> parameter according to our <a href=""%2"" target=""_blank""><strong>Wiki page</strong></a>."
 "There are no ghost indices in your Elasticsearch cluster. No action is required at this time.","There are no ghost indices in your Elasticsearch cluster. No action is required at this time."
 "You have <strong>%1 ghost indices</strong>. Ghost indices have a footprint on your Elasticsearch cluster health. You should consider removing them.","You have <strong>%1 ghost indices</strong>. Ghost indices have a footprint on your Elasticsearch cluster health. You should consider removing them."
-"Click here to go to the <a href=""%1""><strong>Elasticsuite Indices</strong></a> page to take appropriate actions.","Click here to go to the <a href=""%1""><strong>Elasticsuite Indices</strong></a> page to take appropriate actions."
 "Click <a href=""%1""><strong>here</strong></a> to go to the <strong>Elasticsuite Indices</strong> page to take appropriate actions.","Click <a href=""%1""><strong>here</strong></a> to go to the <strong>Elasticsuite Indices</strong> page to take appropriate actions."
 "1 ghost index found","1 ghost index found"
 "%1 ghost indices found","%1 ghost indices found"
@@ -53,3 +52,13 @@
 "This will delete all Ghost indices. Continue?","This will delete all Ghost indices. Continue?"
 "%1 ghost indices were deleted.","%1 ghost indices were deleted."
 "No ghost indices were deleted.","No ghost indices were deleted."
+"Access denied.","Access denied."
+"Analyzer not selected!","Analyzer not selected!"
+"Index not selected!","Index not selected!"
+Replicas,Replicas
+"Settings for index:","Settings for index:"
+Shards,Shards
+"View Mapping","View Mapping"
+"View Settings","View Settings"
+Indices,Indices
+"Configuration to associate index names with indexer keys. this is required to determine the working indexes.<br />You can add other indices managed by the ElasticSuite. For example config for module ElasticSuite CMS Pages Search:<br />Indexer key - elasticsuite_cms_page_fulltext<br />Index name - cms_page","Configuration to associate index names with indexer keys. this is required to determine the working indexes.<br />You can add other indices managed by the ElasticSuite. For example config for module ElasticSuite CMS Pages Search:<br />Indexer key - elasticsuite_cms_page_fulltext<br />Index name - cms_page"

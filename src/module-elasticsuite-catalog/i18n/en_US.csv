@@ -101,7 +101,6 @@ ID,ID
 Products,Products
 Categories,Categories
 Attributes,Attributes
-"No value matching the search <b>%1</b>.","No value matching the search <b>%1</b>."
 "Logical OR (default)","Logical OR (default)"
 "Logical AND","Logical AND"
 "When several values are selected in a facet/filter, the default behavior is to combine them with a logical OR (""red"" OR ""blue""). But a logical AND can be handy for some attributes (""egg free"" AND ""gluten free"", ""waterproof AND lightweight AND warm"").","When several values are selected in a facet/filter, the default behavior is to combine them with a logical OR (""red"" OR ""blue"). But a logical AND can be handy for some attributes (""egg free"" AND ""gluten free"", ""waterproof AND lightweight AND warm"")."
@@ -132,7 +131,6 @@ Attributes,Attributes
 "Boolean","Boolean"
 "The text scoring algorithm (or ""similarity"") determines how the relevance score is computed for a field during search.<br/> Selecting ""Default"" will let your server apply the default scoring algorithm which takes into account every occurence of a search term in a field. Eg: a product with ""dress"" 3 times in its description should be scored higher than a product with ""dress"" only 1 time.<br/> You can opt for a ""Boolean"" scoring model that produces at most a score of 1 (before the ""Search weight"" is applied) for the whole field whatever the number of matches. Eg: the product with ""dress"" 3 times in its description would be scored the same as the product with ""dress"" only 1 time in its description.","The text scoring algorithm (or ""similarity"") determines how the relevance score is computed for a field during search.<br/> Selecting ""Default"" will let your server apply the default scoring algorithm which takes into account every occurence of a search term in a field. Eg: a product with ""dress"" 3 times in its description should be scored higher than a product with ""dress"" only 1 time.<br/> You can opt for a ""Boolean"" scoring model that produces at most a score of 1 (before the ""Search weight"" is applied) for the whole field whatever the number of matches. Eg: the product with ""dress"" 3 times in its description would be scored the same as the product with ""dress"" only 1 time in its description."
 "<strong>Warning</strong>: a searchable attribute data is always copied to some searchable ""collector fields"" whose behavior will not be impacted by the change you do here.<br />So you might want to also look at the specific ""<strong>Text scoring algorithm for collector fields</strong>"" setting in the Stores Configuration section %1.","<strong>Warning</strong>: a searchable attribute data is always copied to some searchable ""collector fields"" whose behavior will not be impacted by the change you do here.<br />So you might want to also look at the specific ""<strong>Text scoring algorithm for collector fields</strong>"" setting in the Stores Configuration section %1."
-"Elasticsuite &gt; Catalog Search &gt; Catalog Search Configuration","Elasticsuite &gt; Catalog Search &gt; Catalog Search Configuration"
 "Text scoring algorithm for collector fields","Text scoring algorithm for collector fields"
 "When performing a search, Elasticsuite will look both into fields related to searchable attributes with a search weight greater than 1 and into special collector fields (""search"", ""spelling"", etc.) where searchable attributes data can be copied to.<br />The text scoring algorithm (or ""similarity"") determines how the relevance score is computed for a field during search. While you can change it for every searchable attribute (in its advanced properties), you might want to also change it for those collector fields.<br />Selecting ""Default"" will let your server apply the default scoring algorithm which takes into account every occurence of a search term in a field. Eg: a product with ""dress"" 3 times in its ""search"" field should be scored higher than a product with ""dress"" only 1 time in its own ""search"" field.<br/> You can opt for a ""Boolean"" scoring model that produces at most a score of 1 for the whole field whatever the number of matches. Eg: the product with ""dress"" 3 times in its ""spelling"" field would be scored the same as the product with ""dress"" only 1 time in its own ""spelling"" field.","When performing a search, Elasticsuite will look both into fields related to searchable attributes with a search weight greater than 1 and into special collector fields (""search"", ""spelling"", etc.) where searchable attributes data can be copied to.<br />The text scoring algorithm (or ""similarity"") determines how the relevance score is computed for a field during search. While you can change it for every searchable attribute (in its advanced properties), you might want to also change it for those collector fields.<br />Selecting ""Default"" will let your server apply the default scoring algorithm which takes into account every occurence of a search term in a field. Eg: a product with ""dress"" 3 times in its ""search"" field should be scored higher than a product with ""dress"" only 1 time in its own ""search"" field.<br/> You can opt for a ""Boolean"" scoring model that produces at most a score of 1 for the whole field whatever the number of matches. Eg: the product with ""dress"" 3 times in its ""spelling"" field would be scored the same as the product with ""dress"" only 1 time in its own ""spelling"" field."
 "Layered Navigation Configuration","Layered Navigation Configuration"
@@ -160,3 +158,22 @@ Attributes,Attributes
 "CSV Elasticsuite Category attributes properties","CSV ElasticSuite Category attributes properties"
 "ElasticSuite Product Attributes properties","ElasticSuite Product Attributes properties"
 "ElasticSuite Category Attributes properties","ElasticSuite Category Attributes properties"
+ASC,ASC
+"Add rel=""nofollow"" to filter links in Layered Navigation","Add rel=""nofollow"" to filter links in Layered Navigation"
+"Adds HTML attribute rel with value ""nofollow"" to all filter links of current attribute in Layered Navigation.","Adds HTML attribute rel with value ""nofollow"" to all filter links of current attribute in Layered Navigation."
+"Attribute code is required.","Attribute code is required."
+"Attribute with code %1 does not exist.","Attribute with code %1 does not exist."
+Blacklisted,Blacklisted
+"Column %1 is missing.","Column %1 is missing."
+DESC,DESC
+ElasticSuite,ElasticSuite
+"Failed to clean target table before migration: %1","Failed to clean target table before migration: %1"
+"Is Filterable in Search","Is Filterable in Search"
+"Migration failed for category %1: %2","Migration failed for category %1: %2"
+"Product Listing Sort Direction by","Product Listing Sort Direction by"
+Range,Range
+"Row with attribute_code ""%1"" cannot be updated. Error: %2","Row with attribute_code ""%1"" cannot be updated. Error: %2"
+"Set the default sort direction for product listing.","Set the default sort direction for product listing."
+"Sort Direction","Sort Direction"
+"The preview will not be accurate when using DESC order with position sorting.","The preview will not be accurate when using DESC order with position sorting."
+"ElasticSuite Catalog Search","ElasticSuite Catalog Search"
