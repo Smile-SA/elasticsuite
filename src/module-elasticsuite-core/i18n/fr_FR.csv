@@ -192,3 +192,6 @@ Healthchecks,Healthchecks
 "Select no if you are using opensearch.","Sélectionnez Non si vous utilisez OpenSearch."
 "The scope object is invalid. Verify the scope object and try again.","L'objet de portée est invalide. Vérifiez l'objet de portée et réessayez."
 "Use SSL certificate Validation","Valider le certificat SSL"
+"ElasticSuite Autocomplete","Autocomplétion ElasticSuite"
+"ElasticSuite Base Settings","Paramètres de base ElasticSuite"
+"Search Engine configuration","Configuration du moteur de recherche"

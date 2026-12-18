@@ -193,3 +193,6 @@ Healthchecks,Healthchecks
 "Select no if you are using opensearch.","Select no if you are using opensearch."
 "The scope object is invalid. Verify the scope object and try again.","The scope object is invalid. Verify the scope object and try again."
 "Use SSL certificate Validation","Use SSL certificate Validation"
+"ElasticSuite Autocomplete","ElasticSuite Autocomplete"
+"ElasticSuite Base Settings","ElasticSuite Base Settings"
+"Search Engine configuration","Search Engine configuration"

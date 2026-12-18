@@ -178,3 +178,4 @@ Range,Plage
 "Set the default sort direction for product listing.","Définit le sens de tri par défaut des listes de produits."
 "Sort Direction","Sens de tri"
 "The preview will not be accurate when using DESC order with position sorting.","L'aperçu ne sera pas exact avec un tri DESC par position."
+"ElasticSuite Catalog Search","Recherche catalogue ElasticSuite"
