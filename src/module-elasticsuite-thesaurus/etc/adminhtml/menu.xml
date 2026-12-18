@@ -20,6 +20,7 @@
         <add
             id="Smile_ElasticsuiteThesaurus::manage"
             title="Thesaurus"
+            translate="title"
             module="Smile_ElasticsuiteThesaurus"
             sortOrder="10"
             parent="Smile_ElasticsuiteCore::manage_search"

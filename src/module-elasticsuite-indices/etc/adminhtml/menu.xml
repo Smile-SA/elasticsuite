@@ -19,6 +19,7 @@
     <menu>
         <add id="Smile_ElasticsuiteIndices::system"
              title="System"
+             translate="title"
              module="Smile_ElasticsuiteIndices"
              sortOrder="1000"
              parent="Smile_ElasticsuiteCore::elasticsuite_menu"
@@ -27,6 +28,7 @@
         <add
             id="Smile_ElasticsuiteIndices::manage"
             title="Indices"
+            translate="title"
             module="Smile_ElasticsuiteIndices"
             sortOrder="10"
             parent="Smile_ElasticsuiteIndices::system"
@@ -36,6 +38,7 @@
         <add
             id="Smile_ElasticsuiteIndices::analysis"
             title="Analysis"
+            translate="title"
             module="Smile_ElasticsuiteIndices"
             sortOrder="20"
             parent="Smile_ElasticsuiteIndices::system"

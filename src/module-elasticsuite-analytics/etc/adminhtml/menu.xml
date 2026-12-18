@@ -27,6 +27,7 @@
          />
         <add id="Smile_ElasticsuiteAnalytics::search_usage"
              title="Search Usage"
+             translate="title"
              module="Smile_ElasticsuiteCatalogOptimizer"
              sortOrder="30"
              parent="Smile_ElasticsuiteAnalytics::analytics"
