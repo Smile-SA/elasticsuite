@@ -3,7 +3,6 @@ Delete,Delete
 "Are you sure you want to do this?","Are you sure you want to do this?"
 Save,Save
 "Save and Continue Edit","Save and Continue Edit"
-"Rule conditions","Rule conditions"
 Optimizer,Optimizer
 "New Optimizer","New Optimizer"
 "This optimizer no longer exists.","This optimizer no longer exists."
@@ -55,18 +54,11 @@ Cancel,Cancel
 "All Categories","All categories"
 "Selected categories","Selected categories"
 "All except selected categories","All except selected categories"
-"Apply to categories","Apply to categories"
 "Categories","Categories"
 Configuration,Configuration
 "Boost value (%)","Boost value (%)"
 "From -99 to 10000","From -99 to 10000"
 Attribute,Attribute
-"Only numeric attributes are available here.","Only numeric attributes are available here."
-Logarithmic,Logarithmic
-"Square Root","Square Root"
-Linear,Linear
-"Scale function","Scale function"
-"Boost value (multiply)","Boost value (multiply)"
 "Attribute value pre-multiplier","Attribute value pre-multiplier"
 "Value the field will be multiplied by before applying the scale function","Value the field will be multiplied by before applying the scale function"
 "Value the field will be multiplied by before potentially limiting the boost impact","Value the field will be multiplied by before potentially limiting the boost impact"
