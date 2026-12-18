@@ -181,3 +181,15 @@ Autocomplete,Autocomplete
 "Only display the failed healthchecks counter next to the ElasticSuite menu entry when at least one failed healthcheck has this severity or higher. The displayed count is not affected by this setting and always reflects all failed healthchecks.","Only display the failed healthchecks counter next to the ElasticSuite menu entry when at least one failed healthcheck has this severity or higher. The displayed count is not affected by this setting and always reflects all failed healthchecks."
 "Send request origin (X-Opaque-Id header)","Send request origin (X-Opaque-Id header)"
 "When enabled, each request sent to the search engine carries an X-Opaque-Id header describing its origin (e.g. ""area=frontend;act=catalog_category_view;str=default""). This value appears as the ""id"" field of the search engine slow logs and in its tasks API.","When enabled, each request sent to the search engine carries an X-Opaque-Id header describing its origin (e.g. ""area=frontend;act=catalog_category_view;str=default""). This value appears as the ""id"" field of the search engine slow logs and in its tasks API."
+"Default Number of Replicas per Index","Default Number of Replicas per Index"
+"Default Number of Shards per Index","Default Number of Shards per Index"
+"Elasticsearch Client Maximum Number of Retries","Elasticsearch Client Maximum Number of Retries"
+Elasticsuite,Elasticsuite
+"Enable this option when you want to base64 encode the Authorization headers. (Open Distro requires this)","Enable this option when you want to base64 encode the Authorization headers. (Open Distro requires this)"
+"Encode HTTP authorization headers","Encode HTTP authorization headers"
+Healthcheck,Healthcheck
+Healthchecks,Healthchecks
+"Maximum number of times to retry connection when there is a connection failure","Maximum number of times to retry connection when there is a connection failure"
+"Select no if you are using opensearch.","Select no if you are using opensearch."
+"The scope object is invalid. Verify the scope object and try again.","The scope object is invalid. Verify the scope object and try again."
+"Use SSL certificate Validation","Use SSL certificate Validation"

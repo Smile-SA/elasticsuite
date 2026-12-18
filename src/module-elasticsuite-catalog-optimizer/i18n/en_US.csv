@@ -103,3 +103,10 @@ Enable,Enable
 Disable,Disable
 "Please select a valid status.","Please select a valid status."
 "A total of %1 record(s) have been updated.","A total of %1 record(s) have been updated."
+"Boost Mode","Boost Mode"
+"Boost Mode Configuration","Boost Mode Configuration"
+Multiply,Multiply
+"Only numeric attributes (with a non-nested index field) are available here.","Only numeric attributes (with a non-nested index field) are available here."
+"Score Mode","Score Mode"
+"Score Mode Configuration","Score Mode Configuration"
+Sum,Sum

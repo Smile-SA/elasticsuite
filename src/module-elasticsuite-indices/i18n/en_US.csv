@@ -53,3 +53,11 @@
 "This will delete all Ghost indices. Continue?","This will delete all Ghost indices. Continue?"
 "%1 ghost indices were deleted.","%1 ghost indices were deleted."
 "No ghost indices were deleted.","No ghost indices were deleted."
+"Access denied.","Access denied."
+"Analyzer not selected!","Analyzer not selected!"
+"Index not selected!","Index not selected!"
+Replicas,Replicas
+"Settings for index:","Settings for index:"
+Shards,Shards
+"View Mapping","View Mapping"
+"View Settings","View Settings"

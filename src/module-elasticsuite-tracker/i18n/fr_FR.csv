@@ -45,3 +45,21 @@ Tracking,Tracking
 "The tracker events seem to be regularly indexed as expected.","Les événements du tracker semblent être indexés régulièrement comme attendu."
 "There are currently %1 tracker events created more than %2 hours ago in the events queue table.","Il y a actuellement %1 événements du tracker créés il y a plus de %2 heures dans la table de la file d'attente des événements."
 "If you think the Elasticsuite <a href=""%1""><strong>Search Usage screen</strong></a> is lacking some behavioral data, make sure the ""<strong>elasticsuite_index_log_event</strong>"" cronjob is running regularly enough.","Si vous pensez que l’écran <a href=""%1""><strong>Utilisation de la recherche</strong></a> d’Elasticsuite manque de données comportementales, assurez-vous que la tâche cron ""<strong>elasticsuite_index_log_event</strong>"" s’exécute suffisamment fréquemment."
+"
+                        <p>We would like to collect anonymous usage data to help us prioritize improvements and make Elasticsuite better in the future.</p>
+                        <p>You can learn more about Telemetry in <a href=""https://github.com/Smile-SA/elasticsuite/wiki/Telemetry"" target=""_blank"">our wiki page</a>.
+                        <p>You can change this at any time through <a href=""../system_config/edit/section/smile_elasticsuite_telemetry/#smile_elasticsuite_tracker_telemetry-link"" target=""_blank"" tabindex=""0"" style=""color: inherit"">Stores > Configuration > Elasticsuite > Telemetry</a></p>
+","
+                        <p>Nous souhaitons collecter des données d'utilisation anonymes pour nous aider à prioriser les améliorations et rendre Elasticsuite encore meilleur à l'avenir.</p>
+                        <p>Pour en savoir plus sur la télémétrie, consultez <a href=""https://github.com/Smile-SA/elasticsuite/wiki/Telemetry"" target=""_blank"">notre page wiki</a>.
+                        <p>Vous pouvez modifier ce choix à tout moment depuis <a href=""../system_config/edit/section/smile_elasticsuite_telemetry/#smile_elasticsuite_tracker_telemetry-link"" target=""_blank"" tabindex=""0"" style=""color: inherit"">Stores > Configuration > Elasticsuite > Télémétrie</a></p>
+"
+"CompanyManagementInterface is not available.","CompanyManagementInterface n'est pas disponible."
+"Elasticsuite Telemetry Notification","Notification de télémétrie Elasticsuite"
+"Enable telemetry","Activer la télémétrie"
+"Headless mode","Mode headless"
+"Help Us Improve Elasticsuite","Aidez-nous à améliorer Elasticsuite"
+"If set to Yes, magento will assume that all the events are managed by the front app. No event will be added from php directly.","Si défini sur Oui, Magento considère que tous les événements sont gérés par l'application front. Aucun événement ne sera ajouté directement depuis PHP."
+"Retention delay","Délai de rétention"
+"Subscribe to the ElasticSuite newsletter","S'abonner à la newsletter ElasticSuite"
+Telemetry,Télémétrie

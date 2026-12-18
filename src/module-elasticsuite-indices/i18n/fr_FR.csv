@@ -53,3 +53,12 @@
 "This will delete all Ghost indices. Continue?","Cela supprimera tous les index fantômes. Continuer ?"
 "%1 ghost indices were deleted.","%1 index fantôme(s) supprimé(s)."
 "No ghost indices were deleted.","Aucun indice fantôme n'a été supprimé."
+"Access denied.","Accès refusé."
+"Analyzer not selected!","Aucun analyseur sélectionné !"
+"Index not selected!","Aucun index sélectionné !"
+"Indices Status","Statut des index"
+Replicas,Réplicas
+"Settings for index:","Paramètres de l'index :"
+Shards,Shards
+"View Mapping","Voir le mapping"
+"View Settings","Voir les paramètres"

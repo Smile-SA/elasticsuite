@@ -160,3 +160,21 @@ Attributes,Attributes
 "CSV Elasticsuite Category attributes properties","CSV ElasticSuite Category attributes properties"
 "ElasticSuite Product Attributes properties","ElasticSuite Product Attributes properties"
 "ElasticSuite Category Attributes properties","ElasticSuite Category Attributes properties"
+ASC,ASC
+"Add rel=""nofollow"" to filter links in Layered Navigation","Add rel=""nofollow"" to filter links in Layered Navigation"
+"Adds HTML attribute rel with value ""nofollow"" to all filter links of current attribute in Layered Navigation.","Adds HTML attribute rel with value ""nofollow"" to all filter links of current attribute in Layered Navigation."
+"Attribute code is required.","Attribute code is required."
+"Attribute with code %1 does not exist.","Attribute with code %1 does not exist."
+Blacklisted,Blacklisted
+"Column %1 is missing.","Column %1 is missing."
+DESC,DESC
+ElasticSuite,ElasticSuite
+"Failed to clean target table before migration: %1","Failed to clean target table before migration: %1"
+"Is Filterable in Search","Is Filterable in Search"
+"Migration failed for category %1: %2","Migration failed for category %1: %2"
+"Product Listing Sort Direction by","Product Listing Sort Direction by"
+Range,Range
+"Row with attribute_code ""%1"" cannot be updated. Error: %2","Row with attribute_code ""%1"" cannot be updated. Error: %2"
+"Set the default sort direction for product listing.","Set the default sort direction for product listing."
+"Sort Direction","Sort Direction"
+"The preview will not be accurate when using DESC order with position sorting.","The preview will not be accurate when using DESC order with position sorting."

@@ -160,3 +160,21 @@ Attributes,Attributs
 "CSV Elasticsuite Category attributes properties","CSV Propriétés ElasticSuite des attributs Catégorie"
 "ElasticSuite Product Attributes properties","Propriétés ElasticSuite des attributs Produit"
 "ElasticSuite Category Attributes properties","Propriétés ElasticSuite des attributs Catégorie"
+ASC,ASC
+"Add rel=""nofollow"" to filter links in Layered Navigation","Ajouter rel=""nofollow"" aux liens des filtres de la navigation à facettes"
+"Adds HTML attribute rel with value ""nofollow"" to all filter links of current attribute in Layered Navigation.","Ajoute l'attribut HTML rel avec la valeur ""nofollow"" à tous les liens de filtre de cet attribut dans la navigation à facettes."
+"Attribute code is required.","Le code d'attribut est obligatoire."
+"Attribute with code %1 does not exist.","L'attribut avec le code %1 n'existe pas."
+Blacklisted,Masqué
+"Column %1 is missing.","La colonne %1 est manquante."
+DESC,DESC
+ElasticSuite,ElasticSuite
+"Failed to clean target table before migration: %1","Échec du nettoyage de la table cible avant la migration : %1"
+"Is Filterable in Search","Filtrable dans la recherche"
+"Migration failed for category %1: %2","Échec de la migration de la catégorie %1 : %2"
+"Product Listing Sort Direction by","Sens de tri des listes de produits"
+Range,Plage
+"Row with attribute_code ""%1"" cannot be updated. Error: %2","La ligne avec l'attribute_code ""%1"" ne peut pas être mise à jour. Erreur : %2"
+"Set the default sort direction for product listing.","Définit le sens de tri par défaut des listes de produits."
+"Sort Direction","Sens de tri"
+"The preview will not be accurate when using DESC order with position sorting.","L'aperçu ne sera pas exact avec un tri DESC par position."

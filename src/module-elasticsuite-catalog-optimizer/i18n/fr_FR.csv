@@ -105,3 +105,10 @@ Enable,Activer
 Disable,Désactiver
 "Please select a valid status.","Veuillez sélectionner un statut valide."
 "A total of %1 record(s) have been updated.","Un total de %1 enregistrement(s) a été mis à jour."
+"Boost Mode","Mode de boost"
+"Boost Mode Configuration","Configuration du mode de boost"
+Multiply,Multiplication
+"Only numeric attributes (with a non-nested index field) are available here.","Seuls les attributs numériques (avec un champ d'index non imbriqué) sont disponibles ici."
+"Score Mode","Mode de score"
+"Score Mode Configuration","Configuration du mode de score"
+Sum,Somme
