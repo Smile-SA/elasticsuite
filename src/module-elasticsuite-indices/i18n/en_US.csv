@@ -61,3 +61,4 @@ Shards,Shards
 "View Mapping","View Mapping"
 "View Settings","View Settings"
 Indices,Indices
+"Configuration to associate index names with indexer keys. this is required to determine the working indexes.<br />You can add other indices managed by the ElasticSuite. For example config for module ElasticSuite CMS Pages Search:<br />Indexer key - elasticsuite_cms_page_fulltext<br />Index name - cms_page","Configuration to associate index names with indexer keys. this is required to determine the working indexes.<br />You can add other indices managed by the ElasticSuite. For example config for module ElasticSuite CMS Pages Search:<br />Indexer key - elasticsuite_cms_page_fulltext<br />Index name - cms_page"

@@ -97,7 +97,7 @@
                     <validate>integer validate-greater-than-zero</validate>
                     <comment><![CDATA[In days. (Default is 7 days.)<br />Invalid tracker events older than this delay are periodically removed from the events indexing queue.]]></comment>
                 </field>
-                <field id="purge_now" translate="button_label" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="0">
+                <field id="purge_now" translate="button_label comment" sortOrder="40" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="0">
                     <label/>
                     <frontend_model>Smile\ElasticsuiteTracker\Block\Adminhtml\System\Config\PurgeQueue</frontend_model>
                     <comment><![CDATA[You can click this button to immediately remove all the invalid tracker events from the indexing queue, regardless of the Delay setting above.]]></comment>
