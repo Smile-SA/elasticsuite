@@ -48,11 +48,10 @@ class Swatches extends \Magento\Swatches\Helper\Data
             foreach ($configurableAttributes as $attribute) {
                 $allAttributesArray[$attribute['attribute_code']] = $attribute['default_value'];
                 if ($attribute->usesSource() && isset($attributes[$attribute->getAttributeCode()])) {
-                    // If value is the attribute label, replace it by the optionId.
-                    $optionId = $attribute->getSource()->getOptionId($attributes[$attribute->getAttributeCode()]);
-                    if ($optionId) {
-                        $attributes[$attribute->getAttributeCode()] = $optionId;
-                    }
+                    $attributes[$attribute->getAttributeCode()] = $this->replaceLabelsByOptionIds(
+                        $attribute,
+                        (array) $attributes[$attribute->getAttributeCode()]
+                    );
                 }
             }
 
@@ -147,6 +146,26 @@ class Swatches extends \Magento\Swatches\Helper\Data
             }
             $productCollection->addAttributeToFilter($code, ['in' => $option]);
         }
+    }
+
+    /**
+     * Replace the attribute labels by their option ids in a list of values.
+     *
+     * @param Attribute $attribute Attribute.
+     * @param array     $values    Option labels or option ids.
+     *
+     * @return array
+     */
+    private function replaceLabelsByOptionIds($attribute, array $values)
+    {
+        foreach ($values as $key => $value) {
+            // Integers are option ids already converted by getOptionIds().
+            if (!is_int($value)) {
+                $values[$key] = $attribute->getSource()->getOptionId($value) ?: $value;
+            }
+        }
+
+        return $values;
     }
 
     /**
