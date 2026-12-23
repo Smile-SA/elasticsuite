@@ -115,6 +115,10 @@ class Config extends \Magento\Framework\Config\Data
     public function reset()
     {
         parent::reset();
+        // Remove the per-index field lists by id: a clean by tags misses them once the backend has evicted a tag set.
+        foreach (array_keys($this->_data) as $indexName) {
+            $this->cache->remove(implode('|', [$this->cacheId, $indexName]));
+        }
         $this->cache->clean(
             \Zend_Cache::CLEANING_MODE_MATCHING_TAG,
             [

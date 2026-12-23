@@ -14,6 +14,7 @@
 namespace Smile\ElasticsuiteCore\Test\Unit\Index\Indices;
 
 use Magento\Framework\Config\CacheInterface;
+use Magento\Framework\Serialize\Serializer\Json;
 use Magento\Framework\Serialize\SerializerInterface;
 use Smile\ElasticsuiteCore\Index\Indices\Config\Converter;
 use Smile\ElasticsuiteCore\Api\Index\MappingInterfaceFactory as MappingFactory;
@@ -114,6 +115,55 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
                     'fieldConfig' => ['default_search_analyzer' => FieldInterface::ANALYZER_EDGE_NGRAM],
                 ],
             ],
+        ];
+    }
+
+    /**
+     * Tests that reset() drops the cached field lists, including when the cache backend has lost
+     * the set indexing a tag and kept the entries saved with that tag.
+     *
+     * @dataProvider lostTagSetsProvider
+     *
+     * @param string[] $lostTags Tags whose set is gone when reset() is called.
+     *
+     * @return void
+     */
+    public function testResetDropsCachedFieldLists(array $lostTags)
+    {
+        $records        = [];
+        $tagSets        = [];
+        $attributeCodes = ['first_attribute'];
+
+        $config = new Config(
+            $this->getConfigReaderMock(),
+            $this->getInMemoryCacheMock($records, $tagSets),
+            $this->getMappingFactoryMock(),
+            $this->getMappingFieldFactoryMock(),
+            $this->getAttributeDataSourceResolverFactoryMock($attributeCodes),
+            new Json()
+        );
+        $this->assertArrayHasKey('first_attribute', $config->get()['index2']['mapping']->getFields());
+        $this->assertArrayHasKey('indices_config|index2', $records, 'The field list is cached.');
+
+        $attributeCodes[] = 'second_attribute';
+        foreach ($lostTags as $tag) {
+            unset($tagSets[$tag]);
+        }
+        $config->reset();
+
+        $this->assertArrayHasKey('second_attribute', $config->get()['index2']['mapping']->getFields());
+    }
+
+    /**
+     * Provides the tag sets lost by the cache backend before the reset.
+     *
+     * @return array
+     */
+    public static function lostTagSetsProvider()
+    {
+        return [
+            'all tag sets present'           => [[]],
+            'indices_config tag set evicted' => [[Config::CACHE_ID]],
         ];
     }
 
@@ -305,6 +355,87 @@ class ConfigTest extends \PHPUnit\Framework\TestCase
         $datasource->method('getFields')->willReturn($dynamicFields);
 
         return $datasource;
+    }
+
+    /**
+     * Creates and returns a mock of the cache interface which stores records and tag sets in memory.
+     *
+     * As with a Redis backend, a clean by matching tags only removes the ids listed in every given tag set.
+     *
+     * @param array $records Cached records, by id.
+     * @param array $tagSets Ids listed for each tag.
+     *
+     * @return \PHPUnit\Framework\MockObject\MockObject Mock instance of CacheInterface.
+     */
+    protected function getInMemoryCacheMock(array &$records, array &$tagSets)
+    {
+        $cache = $this->getMockBuilder(CacheInterface::class)->getMock();
+
+        $cache->method('load')->willReturnCallback(function ($id) use (&$records) {
+            return $records[$id] ?? false;
+        });
+        $cache->method('save')->willReturnCallback(function ($data, $id, $tags = []) use (&$records, &$tagSets) {
+            $records[$id] = $data;
+            foreach ($tags as $tag) {
+                $tagSets[$tag][$id] = true;
+            }
+
+            return true;
+        });
+        $cache->method('remove')->willReturnCallback(function ($id) use (&$records) {
+            unset($records[$id]);
+
+            return true;
+        });
+        $cache->method('clean')->willReturnCallback(function ($mode, $tags = []) use (&$records, &$tagSets) {
+            $this->assertEquals(\Zend_Cache::CLEANING_MODE_MATCHING_TAG, $mode);
+            $matching = $records;
+            foreach ($tags as $tag) {
+                $matching = array_intersect_key($matching, $tagSets[$tag] ?? []);
+            }
+            $records = array_diff_key($records, $matching);
+
+            return true;
+        });
+
+        return $cache;
+    }
+
+    /**
+     * Creates and returns a mock of the data source resolver factory, whose resolver provides
+     * one dynamic field per attribute code for 'index2'.
+     *
+     * @param string[] $attributeCodes Attribute codes, read each time the fields are collected.
+     *
+     * @return \PHPUnit\Framework\MockObject\MockObject Mock instance of DataSourceResolverFactory.
+     */
+    protected function getAttributeDataSourceResolverFactoryMock(array &$attributeCodes)
+    {
+        $datasource = $this->getMockBuilder(DynamicFieldProviderInterface::class)->getMock();
+        $datasource->method('getFields')->willReturnCallback(function () use (&$attributeCodes) {
+            $fields = [];
+            foreach ($attributeCodes as $attributeCode) {
+                $fields[$attributeCode] = $this->getMappingFieldFactoryMock()->create(
+                    ['name' => $attributeCode, 'type' => FieldInterface::FIELD_TYPE_KEYWORD]
+                );
+            }
+
+            return $fields;
+        });
+
+        $resolver = $this->getMockBuilder(DataSourceResolver::class)
+            ->disableOriginalConstructor()
+            ->getMock();
+        $resolver->method('getDataSources')->willReturnCallback(function ($indexName) use ($datasource) {
+            return $indexName === 'index2' ? [$datasource] : [];
+        });
+
+        $factory = $this->getMockBuilder(DataSourceResolverFactory::class)
+            ->disableOriginalConstructor()
+            ->getMock();
+        $factory->method('create')->willReturn($resolver);
+
+        return $factory;
     }
 
     /**
